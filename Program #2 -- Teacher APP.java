@@ -3,115 +3,83 @@
 //Title: Teacher APP
 
 package javanproject;
-
 import java.util.Scanner;
 
-public class Person {
-static Scanner userinput = new Scanner(System.in);
+//Create the main class containing the mainline
+public class MyProject {   
+    static Scanner userinput = new Scanner(System.in); 
 	
-	protected String firstName;
-	protected String lastName;
-	protected String gender;
-	protected int age;
-	protected double weight;
-	protected String height;
-	protected String ethnicGroup;
-	protected String religion;
-	
-	//Create the constructor to initialize the person
-	public Person() {
-		System.out.println("Enter the first name: ");
-    	firstName = userinput.nextLine();
-    	
-    	System.out.println("Enter the last name: ");
-    	lastName = userinput.nextLine();
-    	
-    	System.out.println("Enter the gender: ");
-    	gender = userinput.nextLine();
-    	
-    	System.out.println("Enter the age (as an integer): ");
-    	age = userinput.nextInt();
-    	userinput.nextLine();
-    	
-    	System.out.println("Enter the weight (in pounds): ");
-    	weight = userinput.nextDouble();
-    	userinput.nextLine();
-    	
-    	System.out.println("Enter the height (with feet and inches): ");
-    	height = userinput.nextLine();
-    	
-    	System.out.println("Enter the ethnic group: ");
-    	ethnicGroup = userinput.nextLine();
-    	
-    	System.out.println("Enter the religion: ");
-    	religion = userinput.nextLine();
+	//Create the mainline
+	public static void main (String[] args){
+		try {
+			//Ask for the number of students to create
+			System.out.println("How many students would you like to create?");
+			int studentNumber = userinput.nextInt();
+			userinput.nextLine();
+			Student[] students = new Student[studentNumber];
+			
+			//Ask for the number of teachers to create
+			System.out.println("How many teachers would you like to create?");
+			int teacherNumber = userinput.nextInt();
+			userinput.nextLine();
+			Teacher[] teachers = new Teacher[teacherNumber];
+			
+			//Ask for the number of people to create
+			System.out.println("How many people would you like to create?");
+			int peopleNumber = userinput.nextInt();
+			userinput.nextLine();
+			Person[] people = new Person[peopleNumber];
+			
+			int total = studentNumber + teacherNumber + peopleNumber;
+			
+			//Create the students
+			for (int i = 0; i < studentNumber;i++) {
+				System.out.println("Creating Students");
+				System.out.println("*********************");
+				students[i] = new Student();
+				System.out.println();
+				System.out.println("Student #" + (i + 1) + " created!\n");
+			}
+			
+			//Create the teachers
+			for (int i = 0; i < teacherNumber;i++) {
+				System.out.println("Creating Teachers");
+				System.out.println("*********************");
+				teachers[i] = new Teacher();
+				System.out.println();
+				System.out.println("Teacher #" + (i + 1) + " created!\n");
+			}
+			
+			//Create the people
+			for (int i = 0; i < peopleNumber;i++) {
+				System.out.println("Creating People");
+				System.out.println("*********************");
+				people[i] = new Person();
+				System.out.println();
+				System.out.println("Person #" + (i + 1) + " created!\n");
+			}
+			
+			//Display everyone
+			int personNumber = 0;
+			System.out.println("All Persons Created");
+			System.out.println("*************************");
+			for (int i = 0; i < studentNumber; i++) {
+				personNumber++;
+				System.out.println("Person " + personNumber + ": " + students[i].firstName + " " + students[i].lastName + ", age " + students[i].age + ", student");
+			}
+			for (int i = 0; i < teacherNumber; i++) {
+				personNumber++;
+				System.out.println("Person " + personNumber + ": " + teachers[i].firstName + " " + teachers[i].lastName + ", age " + teachers[i].age + ", teacher");
+			}
+			for (int i = 0; i < peopleNumber; i++) {
+				personNumber++;
+				System.out.println("Person " + personNumber + ": " + people[i].firstName + " " + people[i].lastName + ", age " + people[i].age);
+			}
+			
+		//Catch any exceptions
+		} catch (Exception e) {
+			System.out.println("Something you entered was not valid. Make sure you enter valid information!");
+		}
 	}
-	//Create the greeting method
-	public void sayGreeting(String personName) {
-		System.out.println("Hello, I am " + personName + "! It is great to meet you!");
-	}
-	//Create the prayer method
-	public void sayPrayer(String personReligion) {
-		System.out.println("My religion is " + personReligion + ". God, I thank you for your blessings! Please guide me and watch over me!");
-	}
-	//Create the nap method
-	public void takeNap() {
-		System.out.println("I will now take a nap. ZZZZZZZZZZZZZZZZZZZZZZZZZZZZ");
-	}
-	//Create the eating method
-	public void eatSomething() {
-		System.out.println("I will now eat something *Munch Munch Crunch*. YUM!");
-	}
-	//Create the retrieving name method
-	public String getName(String first, String last) {
-		String fullName = first + " " + last;
-		return fullName;
-	}
-	
-	//Create the setter methods
-	public void setFirstName(String newFirstName) {
-		firstName = newFirstName;
-		System.out.println("The new first name is " + firstName);
-	}
-	public void setLastName(String newLastName) {
-		lastName = newLastName;
-		System.out.println("The new last name is " + lastName);
-	}
-	public void setGender(String newGender) {
-		gender = newGender;
-		System.out.println("The new gender is " + gender);
-	}
-	public void setAge(int newAge) {
-		age = newAge;
-		System.out.println("The new age is " + age);
-	}
-	public void setWeight(double newWeight) {
-		weight = newWeight;
-		System.out.println("The new weight is " + weight);
-	}
-	public void setHeight(String newHeight) {
-		height = newHeight;
-		System.out.println("The new height is " + height);
-	}
-	public void setEthnicGroup(String newEthnicGroup) {
-		ethnicGroup = newEthnicGroup;
-		System.out.println("The new ethnic group is " + ethnicGroup);
-	}
-	public void setReligion(String newReligion) {
-		religion = newReligion;
-		System.out.println("The new religion is " + religion);
-	}
-	
-	//Create the method that gives the person's info
-	public void getPersonInfo() {
-    	System.out.println("**********************************************");
-    	System.out.println("First name:    " + firstName);
-    	System.out.println("Last name:     " + lastName);
-    	System.out.println("Gender:        " + gender);
-    	System.out.println("Age:           " + age);
-    	System.out.println("Weight:        " + weight);
-    	System.out.println("Height:        " + height);
-    	System.out.println("Ethnic Group:  " + ethnicGroup);
-    	System.out.println("Religion:      " + religion);
-	}
+		
 }
