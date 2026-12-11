@@ -1,5 +1,5 @@
 //Programmer: Javan Graber
-//Date: 12/8/26
+//Date: 12/11/26
 //Title: Teacher APP
 
 package javanproject;
@@ -29,8 +29,6 @@ public class MyProject {
 			int peopleNumber = userinput.nextInt();
 			userinput.nextLine();
 			Person[] people = new Person[peopleNumber];
-			
-			int total = studentNumber + teacherNumber + peopleNumber;
 			
 			//Create the students
 			for (int i = 0; i < studentNumber;i++) {
@@ -65,15 +63,18 @@ public class MyProject {
 			System.out.println("*************************");
 			for (int i = 0; i < studentNumber; i++) {
 				personNumber++;
-				System.out.println("Person " + personNumber + ": " + students[i].firstName + " " + students[i].lastName + ", age " + students[i].age + ", student");
+				System.out.println("Person " + personNumber + ": " + students[i].firstName + " " + students[i].lastName + 
+						", age " + students[i].age + ", student");
 			}
 			for (int i = 0; i < teacherNumber; i++) {
 				personNumber++;
-				System.out.println("Person " + personNumber + ": " + teachers[i].firstName + " " + teachers[i].lastName + ", age " + teachers[i].age + ", teacher");
+				System.out.println("Person " + personNumber + ": " + teachers[i].firstName + " " + teachers[i].lastName + 
+						", age " + teachers[i].age + ", teacher");
 			}
 			for (int i = 0; i < peopleNumber; i++) {
 				personNumber++;
-				System.out.println("Person " + personNumber + ": " + people[i].firstName + " " + people[i].lastName + ", age " + people[i].age);
+				System.out.println("Person " + personNumber + ": " + people[i].firstName + " " + people[i].lastName + 
+						", age " + people[i].age);
 			}
 			
 		//Catch any exceptions
