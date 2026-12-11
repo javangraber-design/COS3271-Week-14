@@ -1,6 +1,6 @@
 //Programmer: Javan Graber
 //Date: 12/11/26
-//Title: Person APP
+//Title: Student APP
 
 package javanproject;
 import java.util.Scanner;
